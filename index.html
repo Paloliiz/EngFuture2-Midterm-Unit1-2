@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midterm Review: ภาษาอังกฤษเพื่อการศึกษาต่อ 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        .header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 60px 20px; text-align: center; }
+        .nav-tabs { position: sticky; top: 0; background: white; z-index: 1000; display: flex; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow-x: auto; }
+        .tab-btn { padding: 18px 25px; border: none; background: none; font-family: 'Prompt'; font-weight: 600; cursor: pointer; color: #64748b; border-bottom: 4px solid transparent; transition: 0.3s; white-space: nowrap; }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px 100px 20px; }
+        .section { display: none; animation: slideUp 0.4s ease-out; }
+        .section.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--card); border-radius: 20px; padding: 30px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        h3 { color: var(--secondary); margin: 25px 0 10px 0; border-left: 4px solid var(--accent); padding-left: 10px; }
+        
+        .table-wrapper { overflow-x: auto; margin: 20px 0; border-radius: 12px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f1f5f9; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #f1f5f9; font-family: 'Sarabun'; }
+
+        .tips-box { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 15px; padding: 25px; margin: 20px 0; }
+        .uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 20px; }
+        .uni-card { border: 1px solid #e2e8f0; border-top: 6px solid var(--primary); padding: 20px; border-radius: 15px; background: white; transition: 0.3s; }
+        .tag { display: inline-block; background: #e0e7ff; color: #4338ca; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin-bottom: 10px; }
+
+        /* Quiz UI */
+        .quiz-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 15px; margin-bottom: 15px; }
+        .quiz-option { display: block; margin: 10px 0; padding: 10px; background: white; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .quiz-option:hover { background: #f1f5f9; border-color: var(--primary); }
+        .btn-check { background: var(--success); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .answer { display: none; margin-top: 10px; font-weight: bold; color: #065f46; background: #d1fae5; padding: 10px; border-radius: 8px; }
+
+        footer { text-align: center; padding: 60px; color: #94a3b8; border-top: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; opacity: 0.8;">KHAOCHAKAN WITTHAYAKHOM SCHOOL</p>
+    <h1 style="font-size: 2.2rem; margin: 10px 0;">Future Studies 2 Midterm Prep</h1>
+    <p>BY . . . <b>MISS SARUTA  JANTAKET</b></p>
+</div>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('vocab')">Unit 1: Vocab</button>
+    <button class="tab-btn" onclick="switchTab('skills')">Unit 2: Skills</button>
+    <button class="tab-btn" onclick="switchTab('hunter')">University Hunter</button>
+    <button class="tab-btn" onclick="switchTab('exam-tips')">Exam Tips</button>
+    <button class="tab-btn" onclick="switchTab('practice')" style="color: var(--danger);">✍️ Practice Test</button>
+</div>
+
+<div class="container">
+
+    <div id="vocab" class="section active">
+        <div class="card">
+            <h2>📖 Vocabulary (Unit 1)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <tr style="background:#f8fafc"><th>Vocabulary</th><th>Meaning</th></tr>
+                    <tr><td>University</td><td>มหาวิทยาลัย</td></tr>
+                    <tr><td>Faculty</td><td>คณะ</td></tr>
+                    <tr><td>Major</td><td>วิชาเอก</td></tr>
+                    <tr><td>Tuition Fee</td><td>ค่าเล่าเรียน</td></tr>
+                    <tr><td>Assignment</td><td>งานที่ได้รับมอบหมาย</td></tr>
+                    <tr><td>Deadline</td><td>กำหนดส่งงาน</td></tr>
+                    <tr><td>Scholarship</td><td>ทุนการศึกษา</td></tr>
+                    <tr><td>Degree</td><td>ปริญญา / วุฒิการศึกษา</td></tr>
+                    <tr><td>Lecture / Lecturer</td><td>การบรรยาย / อาจารย์ผู้บรรยาย</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="skills" class="section">
+        <div class="card">
+            <h2>🎯 Reading Skills</h2>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+                <div style="background:#f0fdf4; padding:20px; border-radius:15px; border-left:6px solid #22c55e;">
+                    <h3>📖 Skimming</h3>
+                    <p>อ่านหาใจความสำคัญ (Main Idea) / ภาพรวม</p>
+                    <ul style="margin-left:20px; font-size:0.85rem;">
+                        <li>อ่านชื่อเรื่อง และประโยคแรกของย่อหน้า</li>
+                        <li>ดูรูปภาพ และประโยคสรุปย่อหน้า</li>
+                    </ul>
+                </div>
+                <div style="background:#eff6ff; padding:20px; border-radius:15px; border-left:6px solid #3b82f6;">
+                    <h3>🔍 Scanning</h3>
+                    <p>หาข้อมูลเฉพาะ (Specific Info) เช่น วันที่, ราคา</p>
+                    <ul style="margin-left:20px; font-size:0.85rem;">
+                        <li>กวาดสายตาเป็นรูป Z หรือ F</li>
+                        <li>มองหาตัวเลข หรือคำที่ขึ้นต้นด้วยตัวพิมพ์ใหญ่</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="hunter" class="section">
+        <div class="card">
+            <h2>🏛️ University Hunter Mission (SET A-E)</h2>
+            <div class="uni-grid">
+                <div class="uni-card"><span class="tag">SET A</span><p><b>CU:</b> สีชมพู, ก่อตั้ง 1917, สามย่าน</p><p><b>TU:</b> กฎหมาย, สีเหลือง-แดง, ปรัชญารักประชาชน</p><p><b>MU:</b> การแพทย์, ศาลายา, สีน้ำเงิน</p></div>
+                <div class="uni-card"><span class="tag">SET B</span><p><b>CMU:</b> สีม่วง, วิ่งขึ้นดอยสุเทพ</p><p><b>KKU:</b> สีดินแดง, ศูนย์กลางอีสาน, ดอกกัลปพฤกษ์</p><p><b>PSU:</b> ม.แห่งแรกภาคใต้, วิทยาเขตหลักหาดใหญ่</p></div>
+                <div class="uni-card"><span class="tag">SET C</span><p><b>KMITL:</b> วิศวะ, สีแสด, มีรถไฟฟ้าผ่านมอ</p><p><b>SWU:</b> มศว, ประสานมิตร/องครักษ์, เด่นครู</p><p><b>BUU:</b> ม.บูรพา, บางแสน, มี Aquarium</p></div>
+                <div class="uni-card"><span class="tag">SET D</span><p><b>BU:</b> ตึกเพชร, ความคิดสร้างสรรค์</p><p><b>ABAC:</b> นานาชาติแห่งแรก, สอนอังกฤษ 100%, สวยเหมือนวัง</p><p><b>RSU:</b> ม.รังสิต, 32 คณะ, เด่นการแพทย์/นักบิน</p></div>
+                <div class="uni-card"><span class="tag">SET E</span><p><b>MFU:</b> สวยที่สุดในไทย, เชียงราย, สอนอังกฤษ</p><p><b>RU:</b> ม.รามฯ, Open Uni, ค่าเทอมถูกที่สุด</p><p><b>NU:</b> ม.นเรศวร, พิษณุโลก, เด่นสุขภาพ/พลังงานสะอาด</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="exam-tips" class="section">
+        <div class="card">
+            <h2>💡 Exam Strategies</h2>
+            <div class="tips-box">
+                <p><b>1. โจทย์ถาม Main Idea / Topic:</b> ใช้ Skimming อ่านชื่อเรื่องและประโยคแรกย่อหน้าแรก</p>
+                <p><b>2. โจทย์ถามข้อมูลเฉพาะ (When/Who/Price):</b> ใช้ Scanning มองหาตัวพิมพ์ใหญ่หรือตัวเลข</p>
+                <p><b>3. ข้อมูลมหาวิทยาลัย:</b> จำ Keywords สำคัญ (เช่น Aquarium = Burapha, Pink = Chula)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="practice" class="section">
+        <div class="card">
+            <h2>✍️ Parallel Practice Test</h2>
+            <p style="margin-bottom:20px;">ข้อสอบจำลองคู่ขนานกับข้อสอบจริง เพื่อทดสอบความพร้อม:</p>
+
+            <div class="quiz-item">
+                <p><b>1. If a student is scanning for a "phone number" in a document, what is the most likely visual clue?</b></p>
+                <div class="quiz-option">A. Words in italics</div>
+                <div class="quiz-option">B. A series of 10 digits</div>
+                <div class="quiz-option">C. Topic sentences</div>
+                <div class="quiz-option">D. Bold headings</div>
+                <button class="btn-check" onclick="showAns(1)">เฉลย</button>
+                <div id="ans1" class="answer">คำตอบ: B (ชุดตัวเลข 10 หลัก คือรูปแบบข้อมูลของเบอร์โทรศัพท์)</div>
+            </div>
+
+            <div class="quiz-item">
+                <p><b>2. Which term refers to the "final date" to submit a university project?</b></p>
+                <div class="quiz-option">A. Scholarship</div>
+                <div class="quiz-option">B. Assignment</div>
+                <div class="quiz-option">C. Deadline</div>
+                <div class="quiz-option">D. Faculty</div>
+                <button class="btn-check" onclick="showAns(2)">เฉลย</button>
+                <div id="ans2" class="answer">คำตอบ: C (Deadline คือกำหนดส่งงานครั้งสุดท้าย)</div>
+            </div>
+
+            <div class="quiz-item">
+                <p><b>3. A student wants to see an "Aquarium" inside a university campus. Where should they go?</b></p>
+                <div class="quiz-option">A. Chulalongkorn University</div>
+                <div class="quiz-option">B. Burapha University</div>
+                <div class="quiz-option">C. Thammasat University</div>
+                <div class="quiz-option">D. Mae Fah Luang University</div>
+                <button class="btn-check" onclick="showAns(3)">เฉลย</button>
+                <div id="ans3" class="answer">คำตอบ: B (ม.บูรพา มีสถาบันวิทยาศาสตร์ทางทะเลหรือ Aquarium ตั้งอยู่ภายใน)</div>
+            </div>
+
+            <div class="quiz-item">
+                <p><b>4. What is the first step when you want to "Skim" an article?</b></p>
+                <div class="quiz-option">A. Find the founded year</div>
+                <div class="quiz-option">B. Read every single word</div>
+                <div class="quiz-option">C. Read the title or heading</div>
+                <div class="quiz-option">D. Look for the price</div>
+                <button class="btn-check" onclick="showAns(4)">เฉลย</button>
+                <div id="ans4" class="answer">คำตอบ: C (ขั้นตอนแรกของการ Skimming คือการอ่านชื่อเรื่อง)</div>
+            </div>
+
+            <div class="quiz-item">
+                <p><b>5. Which university is an "Open University" that offers very low tuition fees?</b></p>
+                <div class="quiz-option">A. Assumption University</div>
+                <div class="quiz-option">B. Bangkok University</div>
+                <div class="quiz-option">C. Ramkhamhaeng University</div>
+                <div class="quiz-option">D. Mahidol University</div>
+                <button class="btn-check" onclick="showAns(5)">เฉลย</button>
+                <div id="ans5" class="answer">คำตอบ: C (ม.รามคำแหง เป็น Open University ที่มีค่าเล่าเรียนถูกที่สุด)</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>รวบรวมเนื้อหาโดย <b>คุณครูศรุตา จันทเกตุ</b></p>
+    <p>&copy; 2025 English for Future Studies 2 - ม.6</p>
+</footer>
+
+<script>
+    function switchTab(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    function showAns(n) {
+        let x = document.getElementById('ans'+n);
+        x.style.display = x.style.display === 'block' ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
